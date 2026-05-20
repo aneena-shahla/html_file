@@ -1,33 +1,14 @@
-const router = require("express").Router();
+const express = require("express");
+
+const router = express.Router();
 
 const {
   createStudent,
   getStudents
 } = require("../controllers/studentController");
 
-const {
-  authMiddleware
-} = require("../middleware/authMiddleware");
+router.post("/", createStudent);
 
-const {
-  teacherMiddleware
-} = require("../middleware/teacherMiddleware");
-
-const upload = require("../middleware/uploadMiddleware");
-
-
-router.post(
-  "/",
-  authMiddleware,
-  teacherMiddleware,
-  upload.single("photo"),
-  createStudent
-);
-
-router.get(
-  "/",
-  authMiddleware,
-  getStudents
-);
+router.get("/", getStudents);
 
 module.exports = router;

@@ -4,39 +4,27 @@ exports.createClass = async (req, res) => {
 
   try {
 
-    const { className } = req.body;
-
-    const existingClass = await Class.findOne({
-      className
-    });
-
-    if (existingClass) {
-
-      return res.status(400).json({
-        message: "Class already exists"
-      });
-
-    }
+    console.log(req.body);
 
     const newClass = new Class({
-      className
+      className: req.body.className
     });
 
     await newClass.save();
 
-    res.status(201).json({
-      message: "Class created successfully",
-      newClass
-    });
+    res.status(201).json(newClass);
 
   } catch (error) {
 
-    res.status(500).json(error);
+    console.log(error);
+
+    res.status(500).json({
+      message: error.message
+    });
 
   }
 
 };
-
 
 exports.getClasses = async (req, res) => {
 
@@ -48,7 +36,9 @@ exports.getClasses = async (req, res) => {
 
   } catch (error) {
 
-    res.status(500).json(error);
+    res.status(500).json({
+      message: error.message
+    });
 
   }
 

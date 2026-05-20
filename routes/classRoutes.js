@@ -1,30 +1,14 @@
-const router = require("express").Router();
+const express = require("express");
+
+const router = express.Router();
 
 const {
   createClass,
   getClasses
 } = require("../controllers/classController");
 
-const {
-  authMiddleware
-} = require("../middleware/authMiddleware");
+router.post("/", createClass);
 
-const {
-  adminMiddleware
-} = require("../middleware/adminMiddleware");
-
-
-router.post(
-  "/",
-  authMiddleware,
-  adminMiddleware,
-  createClass
-);
-
-router.get(
-  "/",
-  authMiddleware,
-  getClasses
-);
+router.get("/", getClasses);
 
 module.exports = router;
